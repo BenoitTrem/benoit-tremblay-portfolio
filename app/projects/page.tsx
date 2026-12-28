@@ -213,6 +213,7 @@ const PROJECTS: Project[] = [
       "/images/GuessTheSong/guess-song-1.png",
     ],
     tech: ["React.js", "TypeScript", "Netlify", "VS Code"],
+    github: "https://github.com/BenoitTrem/guess-the-song",
     live: "https://guessthesongss.netlify.app/",
     tag: "Game",
   },
