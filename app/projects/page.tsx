@@ -1,11 +1,11 @@
 "use client";
 import styles from "./projects.module.css";
 import {
-  ArrowRight,
   ExternalLink,
   ChevronLeft,
   ChevronRight,
   X,
+  LockKeyhole,
 } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
@@ -13,67 +13,6 @@ import { useLocale } from "../lib/LocaleContext";
 import { getT, Translations } from "../lib/translations";
 import * as simpleIcons from "simple-icons";
 import { SkillIcons } from "../about/page";
-
-const BRAND_COLOR: Record<string, string> = {
-  // Languages
-  TypeScript: "#" + simpleIcons.siTypescript.hex,
-  JavaScript: "#" + simpleIcons.siJavascript.hex,
-  Python: "#" + simpleIcons.siPython.hex,
-  Java: "#007396",
-  Kotlin: "#" + simpleIcons.siKotlin.hex,
-  "C#": "#239120",
-  PHP: "#" + simpleIcons.siPhp.hex,
-  HTML5: "#" + simpleIcons.siHtml5.hex,
-  CSS3: "#" + simpleIcons.siCss.hex,
-  // Frontend
-  React: "#" + simpleIcons.siReact.hex,
-  "Next.js": "#" + simpleIcons.siNextdotjs.hex,
-  "Vue.js": "#" + simpleIcons.siVuedotjs.hex,
-  "Vite.js": "#" + simpleIcons.siVite.hex,
-  JQuery: "#" + simpleIcons.siJquery.hex,
-  "Tailwind CSS": "#" + simpleIcons.siTailwindcss.hex,
-  Bootstrap: "#" + simpleIcons.siBootstrap.hex,
-  Blade: "#" + simpleIcons.siLaravel.hex,
-  ".NET / Razor": "#" + simpleIcons.siDotnet.hex,
-  "Laravel / Blade": "#" + simpleIcons.siLaravel.hex,
-  // Backend
-  Laravel: "#" + simpleIcons.siLaravel.hex,
-  Spring: "#" + simpleIcons.siSpring.hex,
-  ".NET": "#" + simpleIcons.siDotnet.hex,
-  "REST APIs": "#6366f1",
-  // Mobile
-  "React Native": "#" + simpleIcons.siReact.hex,
-  Android: "#" + simpleIcons.siAndroid.hex,
-  // Databases
-  PostgreSQL: "#" + simpleIcons.siPostgresql.hex,
-  MySQL: "#" + simpleIcons.siMysql.hex,
-  SQLite: "#" + simpleIcons.siSqlite.hex,
-  PhpMyAdmin: "#" + simpleIcons.siPhpmyadmin.hex,
-  // Cloud
-  AWS: "#FF9900",
-  Azure: "#0078D4",
-  Vercel: "#" + simpleIcons.siVercel.hex,
-  Netlify: "#" + simpleIcons.siNetlify.hex,
-  // Tools
-  Git: "#" + simpleIcons.siGit.hex,
-  GitHub: "#" + simpleIcons.siGithub.hex,
-  GitLab: "#" + simpleIcons.siGitlab.hex,
-  GitKraken: "#" + simpleIcons.siGitkraken.hex,
-  // IDEs
-  "QT Designer": "#" + simpleIcons.siQt.hex,
-  "VS Code": "#007ACC",
-  "Visual Studio": "#5C2D91",
-  "IntelliJ IDEA": "#" + simpleIcons.siIntellijidea.hex,
-  PyCharm: "#" + simpleIcons.siPycharm.hex,
-  PhpStorm: "#" + simpleIcons.siPhpstorm.hex,
-  WebStorm: "#" + simpleIcons.siWebstorm.hex,
-  "Android Studio": "#" + simpleIcons.siAndroidstudio.hex,
-  Docker: "#" + simpleIcons.siDocker.hex,
-  // Games
-  Unity: "#" + simpleIcons.siUnity.hex,
-  "Unreal Engine": "#" + simpleIcons.siUnrealengine.hex,
-  Blender: "#" + simpleIcons.siBlender.hex,
-};
 
 function TechBadge({ name }: { name: string }) {
   const icon = SkillIcons[name as keyof typeof SkillIcons];
@@ -99,9 +38,39 @@ export interface Project {
   live?: string;
   tag: string;
   download?: string;
+  private?: boolean;
 }
 
 const PROJECTS: Project[] = [
+  {
+    id: "Programme Management",
+    tKey: "programmeManagement",
+    images: [
+      "/images/ProgrammeManagement/planea-home-page.png",
+      "/images/ProgrammeManagement/planea-dashboard.png",
+      "/images/ProgrammeManagement/planea-department-page.png",
+      "/images/ProgrammeManagement/planea-department-management-page.png",
+      "/images/ProgrammeManagement/planea-approbation-process.png",
+      "/images/ProgrammeManagement/planea-account-page.png",
+      "/images/ProgrammeManagement/planea-competence-extraction.png",
+      "/images/ProgrammeManagement/planea-comments.png",
+    ],
+    tech: [
+      ".NET",
+      "Angular",
+      "C#",
+      "TypeScript",
+      "Node.js",
+      "CSS3",
+      "Bootstrap",
+      "MySQL",
+      "Azure",
+      "Visual Studio",
+      "VS Code",
+    ],
+    private: true,
+    tag: "Full-Stack",
+  },
   {
     id: "Student Residence",
     tKey: "studentResidence",
@@ -232,6 +201,20 @@ const PROJECTS: Project[] = [
     tag: "Desktop",
     download:
       "https://github.com/BenoitTrem/lol-client-dashboard/releases/download/V1.1.0/LoL.Dashboard.Setup.1.1.0.exe",
+  },
+  {
+    id: "Guess The Song",
+    tKey: "guessTheSong",
+    images: [
+      "/images/GuessTheSong/guess-song-5.png",
+      "/images/GuessTheSong/guess-song-4.png",
+      "/images/GuessTheSong/guess-song-3.png",
+      "/images/GuessTheSong/guess-song-2.png",
+      "/images/GuessTheSong/guess-song-1.png",
+    ],
+    tech: ["React.js", "TypeScript", "Netlify", "VS Code"],
+    live: "https://guessthesongss.netlify.app/",
+    tag: "Game",
   },
   {
     id: "The Last Wait",
@@ -938,10 +921,12 @@ function ProjectCard({ project, t }: { project: Project; t: Translations }) {
             {t.projects.links.download}
           </a>
         )}
-      </div>
-
-      <div className={styles.cardHoverArrow} aria-hidden>
-        <ArrowRight size={18} />
+        {project.private && (
+          <span className={styles.cardLink}>
+            <LockKeyhole size={14} />
+            {t.projects.links.private}
+          </span>
+        )}
       </div>
 
       {modalIndex !== null && project.images && (
@@ -958,8 +943,6 @@ function ProjectCard({ project, t }: { project: Project; t: Translations }) {
     </article>
   );
 }
-
-const ALL_TAGS = ["All", ...Array.from(new Set(PROJECTS.map((p) => p.tag)))];
 
 export default function Projects() {
   const locale = useLocale();

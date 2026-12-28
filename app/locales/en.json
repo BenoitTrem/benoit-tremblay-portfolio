@@ -159,11 +159,16 @@
       "github": "GitHub",
       "steam": "Steam",
       "live": "Live",
-      "download": "Download"
+      "download": "Download",
+      "private": "Private Project"
     },
     "loadingPreview": "Loading...",
     "loadingVideo": "Loading...",
     "items": {
+      "programmeManagement": {
+        "title": "Programme Management",
+        "description": "A full-stack web application built with Angular and ASP.NET Core, featuring a REST API, Microsoft Entra ID authentication, role-based authorization, email notifications, and SharePoint integration. Designed to manage academic programmes, departments, teachers, course frameworks, and course plans, with document import and export capabilities and multi-level approval workflows."
+      },
       "studentResidence": {
         "title": "Student Residence",
         "description": "A web application built with ASP.NET Core MVC to manage student residences, housing applications, and user accounts — with three access levels: student, manager, and administrator."
@@ -195,6 +200,10 @@
       "lolDashboard": {
         "title": "LoL Client Dashboard",
         "description": "An open-source desktop application built with Next.js and Electron to interact with the League of Legends client via the LCU API — manage lobbies, automate champion select, auto-accept matches, and invite friends, all from a single interface."
+      },
+      "guessTheSong": {
+        "title": "Guess The Song",
+        "description": "A real-time multiplayer music guessing game built with PeerJS, where players join a lobby, choose songs through the YouTube API, and select specific clips to play. Players listen and try to guess the song or artist to earn points, with a final leaderboard showing who wins."
       },
       "theLastWait": {
         "title": "The Last Wait",

@@ -159,11 +159,16 @@
       "github": "GitHub",
       "steam": "Steam",
       "live": "En ligne",
-      "download": "Télécharger"
+      "download": "Télécharger",
+      "private": "Projet privé"
     },
     "loadingPreview": "Chargement...",
     "loadingVideo": "Chargement...",
     "items": {
+      "programmeManagement": {
+        "title": "Gestion des programmes",
+        "description": "Une application web full-stack développée avec Angular et ASP.NET Core, intégrant une API REST, l’authentification avec Microsoft Entra ID, la gestion des autorisations basée sur les rôles, l’envoi de notifications par courriel et l’intégration de SharePoint. Conçue pour gérer les programmes d’études, les départements, les enseignants, les plans-cadres et les plans de cours, elle offre également des fonctionnalités d’importation et d’exportation de documents ainsi que des processus d’approbation à plusieurs niveaux."
+      },
       "studentResidence": {
         "title": "Résidence Étudiante",
         "description": "Application web développée en ASP.NET Core MVC pour gérer les résidences étudiantes, les demandes de logement et les comptes utilisateurs — avec trois niveaux d'accès : étudiant, gestionnaire et administrateur."
@@ -195,6 +200,10 @@
       "lolDashboard": {
         "title": "Tableau de Bord Client LoL",
         "description": "Application desktop open-source développée avec Next.js et Electron pour interagir avec le client League of Legends via l'API LCU — gérez vos lobbies, automatisez la sélection de champions, acceptez les parties automatiquement et invitez vos amis, le tout sans quitter l'application."
+      },
+      "guessTheSong": {
+        "title": "Devine la chanson",
+        "description": "Un jeu musical multijoueur en temps réel développé avec PeerJS, où les joueurs rejoignent un salon, choisissent des chansons à l’aide de l’API YouTube et sélectionnent des extraits précis à faire jouer. Les joueurs doivent écouter les extraits et deviner le titre ou l’artiste pour accumuler des points. Un classement final permet de déterminer le gagnant."
       },
       "theLastWait": {
         "title": "The Last Wait",

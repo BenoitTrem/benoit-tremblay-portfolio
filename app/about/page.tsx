@@ -86,6 +86,16 @@ export const SkillIcons = {
       <path d={simpleIcons.siNextdotjs.path} fill="currentColor" />
     </svg>
   ),
+  "Node.js": (
+    <svg viewBox="0 0 24 24" className="text-gray-900 dark:text-white">
+      <path d={simpleIcons.siNodedotjs.path} fill="currentColor" />
+    </svg>
+  ),
+  Angular: (
+    <svg viewBox="0 0 24 24" className="text-gray-900 dark:text-white">
+      <path d={simpleIcons.siAngular.path} fill="currentColor" />
+    </svg>
+  ),
   JQuery: (
     <svg viewBox="0 0 24 24" className="text-gray-900 dark:text-white">
       <path d={simpleIcons.siJquery.path} fill="currentColor" />
@@ -332,6 +342,8 @@ export const skillCategories = [
       { name: "Next.js" },
       { name: "Vue.js" },
       { name: "Vite.js" },
+      { name: "Node.js" },
+      { name: "Angular" },
       { name: "JQuery" },
       { name: "Blade" },
       { name: "Razor" },
